@@ -17,7 +17,7 @@ export type UpdateColumnPayload = Partial<Pick<CreateColumnPayload, 'name' | 'co
 })
 export class ColumnService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://dani.gavrusa.com/api/column';
+  private readonly apiUrl = '/api/column';
 
   async getColumns(boardId?: string): Promise<Column[]> {
     const url = boardId ? `${this.apiUrl}?boardId=${boardId}` : this.apiUrl;
@@ -43,8 +43,6 @@ export class ColumnService {
   }
 
   async deleteColumn(id: string): Promise<void> {
-    await lastValueFrom(
-      this.http.delete<void>(`${this.apiUrl}/${id}`, { withCredentials: true }),
-    );
+    await lastValueFrom(this.http.delete<void>(`${this.apiUrl}/${id}`, { withCredentials: true }));
   }
 }

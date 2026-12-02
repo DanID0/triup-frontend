@@ -8,4 +8,4 @@ Backend dala ir izstradata ar NestJS (TypeScript), izmantojot Prisma ORM un Post
 
 Lietotne atbalsta divas valodas - latviesu un anglu.
 
-Produkcijas versija ir pieejama seit: [https://dani.gavrusa.com/](https://dani.gavrusa.com/).
+Produkcijas versija ir pieejama seit: []().

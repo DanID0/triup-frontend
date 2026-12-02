@@ -28,7 +28,7 @@ export interface UpdateProfilePayload {
 })
 export class UserService {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = 'https://dani.gavrusa.com/api';
+  private readonly baseUrl = '/api';
 
   async getUser(): Promise<User> {
     return await lastValueFrom(

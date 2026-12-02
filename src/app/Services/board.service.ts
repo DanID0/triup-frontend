@@ -13,7 +13,7 @@ export interface UpdateBoardPayload {
 })
 export class BoardService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://dani.gavrusa.com/api/boards';
+  private readonly apiUrl = '/api/boards';
 
   async getBoardsByWorkspace(workspaceId: string): Promise<Board[]> {
     return await lastValueFrom(
@@ -42,9 +42,7 @@ export class BoardService {
   }
 
   async deleteBoard(id: string): Promise<void> {
-    await lastValueFrom(
-      this.http.delete<void>(`${this.apiUrl}/${id}`, { withCredentials: true }),
-    );
+    await lastValueFrom(this.http.delete<void>(`${this.apiUrl}/${id}`, { withCredentials: true }));
   }
 
   async getBoardActivity(id: string): Promise<BoardActivity[]> {

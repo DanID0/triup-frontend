@@ -13,7 +13,7 @@ export interface UploadResponse {
 @Injectable({ providedIn: 'root' })
 export class UploadService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://dani.gavrusa.com/api';
+  private readonly apiUrl = '/api';
 
   async uploadImage(file: File): Promise<UploadResponse> {
     const form = new FormData();

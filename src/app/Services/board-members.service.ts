@@ -6,7 +6,7 @@ import { Board, InvitedUserRights, UserBoard } from '../core/interface';
 @Injectable({ providedIn: 'root' })
 export class BoardMembersService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://dani.gavrusa.com/api/boards';
+  private readonly apiUrl = '/api/boards';
 
   list(boardId: string): Promise<UserBoard[]> {
     return lastValueFrom(
@@ -30,11 +30,7 @@ export class BoardMembersService {
     );
   }
 
-  update(
-    boardId: string,
-    memberId: string,
-    rights: InvitedUserRights,
-  ): Promise<UserBoard> {
+  update(boardId: string, memberId: string, rights: InvitedUserRights): Promise<UserBoard> {
     return lastValueFrom(
       this.http.patch<UserBoard>(
         `${this.apiUrl}/${boardId}/members/${memberId}`,
@@ -54,11 +50,7 @@ export class BoardMembersService {
 
   enableShare(boardId: string): Promise<Board> {
     return lastValueFrom(
-      this.http.post<Board>(
-        `${this.apiUrl}/${boardId}/share`,
-        {},
-        { withCredentials: true },
-      ),
+      this.http.post<Board>(`${this.apiUrl}/${boardId}/share`, {}, { withCredentials: true }),
     );
   }
 
@@ -80,11 +72,7 @@ export class BoardMembersService {
 
   joinViaShareToken(token: string): Promise<Board> {
     return lastValueFrom(
-      this.http.post<Board>(
-        `${this.apiUrl}/public/${token}/join`,
-        {},
-        { withCredentials: true },
-      ),
+      this.http.post<Board>(`${this.apiUrl}/public/${token}/join`, {}, { withCredentials: true }),
     );
   }
 }

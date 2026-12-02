@@ -15,12 +15,10 @@ export type UpdateWorkspacePayload = Partial<CreateWorkspacePayload>;
 })
 export class WorkspaceService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://dani.gavrusa.com/api/workspaces';
+  private readonly apiUrl = '/api/workspaces';
 
   async getWorkspaces(): Promise<Workspace[]> {
-    return await lastValueFrom(
-      this.http.get<Workspace[]>(this.apiUrl, { withCredentials: true }),
-    );
+    return await lastValueFrom(this.http.get<Workspace[]>(this.apiUrl, { withCredentials: true }));
   }
 
   async getWorkspace(id: string): Promise<Workspace> {
@@ -42,8 +40,6 @@ export class WorkspaceService {
   }
 
   async deleteWorkspace(id: string): Promise<void> {
-    await lastValueFrom(
-      this.http.delete<void>(`${this.apiUrl}/${id}`, { withCredentials: true }),
-    );
+    await lastValueFrom(this.http.delete<void>(`${this.apiUrl}/${id}`, { withCredentials: true }));
   }
 }

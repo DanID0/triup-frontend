@@ -32,7 +32,7 @@ export type UpdateTaskPayload = Partial<
 })
 export class TaskService {
   private readonly http = inject(HttpClient);
-  private readonly apiUrl = 'https://dani.gavrusa.com/api/task';
+  private readonly apiUrl = '/api/task';
 
   async getTasks(columnId?: string): Promise<Task[]> {
     const url = columnId ? `${this.apiUrl}?columnId=${columnId}` : this.apiUrl;
@@ -58,18 +58,12 @@ export class TaskService {
   }
 
   async deleteTask(id: string): Promise<void> {
-    await lastValueFrom(
-      this.http.delete<void>(`${this.apiUrl}/${id}`, { withCredentials: true }),
-    );
+    await lastValueFrom(this.http.delete<void>(`${this.apiUrl}/${id}`, { withCredentials: true }));
   }
 
   async moveTask(id: string, columnId: string): Promise<Task> {
     return await lastValueFrom(
-      this.http.patch<Task>(
-        `${this.apiUrl}/${id}`,
-        { columnId },
-        { withCredentials: true },
-      ),
+      this.http.patch<Task>(`${this.apiUrl}/${id}`, { columnId }, { withCredentials: true }),
     );
   }
 }
