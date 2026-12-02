@@ -28,7 +28,11 @@ export class UploadService {
 
   absoluteUrl(url: string | null | undefined): string {
     if (!url) return '';
-    if (url.startsWith('http')) return url;
-    return `${this.apiUrl}${url.startsWith('/') ? '' : '/'}${url}`;
+
+    if (url.startsWith('http') && !url.includes('dani.gavrusa.com')) {
+      return url;
+    }
+
+    return url.replace(/^https?:\/\/dani\.gavrusa\.com/, '').replace(/^\/api/, '');
   }
 }
